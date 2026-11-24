@@ -205,8 +205,14 @@ int qtInsert(QuadNode *node, const Boid flock[], int id)
  * --------------------------------------------------------------------- */
 void qtQuery(const QuadNode *node, const Boid flock[], Box square, DynamicArray *found)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node; (void)flock; (void)square; (void)found;
+    if(!boxesOverlap(node->box , square)){ return; }
+    if(!isLeaf(node)){for(int i = 0 ; i < 4 ; i++){ qtQuery(node->child[i] , flock , square , found); } return; } //lines below this line is for leaf not internal node.
+    for(int i = 0 ; i < node->boids.size ; i++){ 
+        int id = node->boids.data[i]; 
+        if(squareContainsPoint(square , flock[id].x , flock[id].y)){
+            append(found , id);
+        } 
+    }
 }
 
 /* ---------------------------------------------------------------------
@@ -217,8 +223,10 @@ void qtQuery(const QuadNode *node, const Boid flock[], Box square, DynamicArray 
  * --------------------------------------------------------------------- */
 int qtHeight(const QuadNode *node)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node; return -1;
+    if(isLeaf(node)){ return 0; }
+    int maxh = 0;
+    for(int i = 0 ; i < 4 ; i++){ int curh = qtHeight(node->child[i]); if(maxh < curh) { maxh = curh; } }
+    return 1 + maxh;
 }
 
 /* ---------------------------------------------------------------------
@@ -228,8 +236,10 @@ int qtHeight(const QuadNode *node)
  * --------------------------------------------------------------------- */
 int qtCountNodes(const QuadNode *node)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node; return -1;
+    if(isLeaf(node)){ return 1; }
+    int count = 0;
+    for(int i = 0 ; i < 4 ; i++){ count += qtCountNodes(node->child[i]); }
+    return 1 + count;
 }
 
 /* =====================================================================
@@ -244,8 +254,9 @@ int qtCountNodes(const QuadNode *node)
  * --------------------------------------------------------------------- */
 QuadNode *qtFindLeaf(QuadNode *node, float x, float y)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node; (void)x; (void)y; return NULL;
+    if(!boxOwnsPoint(node->box , x , y)){ return NULL; }
+    if(isLeaf(node)){ return node; }
+    return qtFindLeaf(node->child[childIndexFor(node , x , y)] , x , y);
 }
 
 /* ---------------------------------------------------------------------
@@ -259,8 +270,14 @@ QuadNode *qtFindLeaf(QuadNode *node, float x, float y)
  * --------------------------------------------------------------------- */
 static void merge(QuadNode *node)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node;
+    initArray(&node->boids);
+    for(int i = 0 ; i < 4 ; i++){
+        for(int j = 0 ; j < node->child[i]->boids.size ; j++){
+            append(&node->boids , node->child[i]->boids.data[j]);
+        }
+        qtFree(node->child[i]);
+        node->child[i] = NULL;
+   }
 }
 
 /* ---------------------------------------------------------------------
