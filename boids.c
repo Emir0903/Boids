@@ -233,8 +233,16 @@ int updateFlock(Boid flock[], Boid next[], int count, Method method, float dt)
  * --------------------------------------------------------------------- */
 QuadNode *buildTree(const Boid flock[], int count)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)flock; (void)count; return NULL;
+    QuadNode *root = qtCreate((Box){0, 0, WORLD_WIDTH, WORLD_HEIGHT} , 0);
+    if(root == NULL){ return NULL; }
+    for(int i = 0 ; i < count ; i++){ 
+        if(!qtInsert(root , flock , i)){
+            fprintf(stderr , "The boid %d at x = %.2f , y = %.2f could NOT be inserted!\n" , i , flock[i].x , flock[i].y);
+            qtFree(root);
+            return NULL;
+        }
+    }
+    return root;
 }
 
 /* ---------------------------------------------------------------------
@@ -248,11 +256,18 @@ QuadNode *buildTree(const Boid flock[], int count)
  *      square's corners are outside the circle). Append the rest.
  * `found` is just scratch space handed to you so you do not need malloc.
  * --------------------------------------------------------------------- */
-void findNeighborsQuadtree(const QuadNode *root, const Boid flock[], int i,
-                           DynamicArray *found, DynamicArray *neighbors)
+void findNeighborsQuadtree(const QuadNode *root, const Boid flock[], int i, DynamicArray *found, DynamicArray *neighbors)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)root; (void)flock; (void)i; (void)found; (void)neighbors;
+    found->size = 0;
+    float x = flock[i].x; float y = flock[i].y;
+    qtQuery(root , flock , (Box){x - NEIGHBOR_RADIUS , y - NEIGHBOR_RADIUS , 2*NEIGHBOR_RADIUS , 2*NEIGHBOR_RADIUS} , found);
+    neighbors->size = 0;
+    for(int j = 0 ; j < found->size ; j++){
+        int id = found->data[j];
+        if(id == i){ continue; }
+        float dx = flock[id].x - x; float dy = flock[id].y - y;
+        if(dx*dx + dy*dy < NEIGHBOR_RADIUS*NEIGHBOR_RADIUS){ append(neighbors , id); }
+    }
 }
 
 /* =====================================================================
