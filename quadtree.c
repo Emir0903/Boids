@@ -296,9 +296,24 @@ static void merge(QuadNode *node)
  * --------------------------------------------------------------------- */
 int qtRemove(QuadNode *node, float x, float y, int id)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node; (void)x; (void)y; (void)id; (void)merge;   /* only stops an "unused" warning; delete this line */
-    return 0;
+    if(!boxOwnsPoint(node->box , x , y)){ return 0; }
+    if(isLeaf(node)){
+        for(int i = 0 ; i < node->boids.size ; i++){
+            if(id == node->boids.data[i]){
+                node->boids.data[i] = node->boids.data[node->boids.size - 1]; node->boids.size--; return 1; 
+            } 
+        } 
+    }
+    else{
+        int isRemoved = qtRemove(node->child[childIndexFor(node , x , y)] , x , y , id);
+        if(isRemoved){
+            int count = 0;
+            for(int i = 0 ; i < 4 ; i++){ if(!isLeaf(node->child[i])){ return 1; } count += node->child[i]->boids.size; }
+            if(count <= 4){ merge(node); }
+            return 1; 
+        } 
+    }
+    return 0; //boid is NOT found in any boids dynamic array
 }
 
 /* =====================================================================
@@ -320,9 +335,26 @@ int qtRemove(QuadNode *node, float x, float y, int id)
  * Return the index of the closest boid found below this node that beat
  * the starting *bestDistSq, or -1 if none did.
  * --------------------------------------------------------------------- */
-int qtNearest(const QuadNode *node, const Boid flock[], float x, float y,
-              int skip, float *bestDistSq)
+int qtNearest(const QuadNode *node, const Boid flock[], float x, float y, int skip, float *bestDistSq)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)node; (void)flock; (void)x; (void)y; (void)skip; (void)bestDistSq; return -1;
+    int best = -1;
+    if(boxDistanceSq(node->box , x , y) >= *bestDistSq){ return -1; }
+    if(isLeaf(node)){
+        for(int i = 0 ; i < node->boids.size ; i++){
+            int id = node->boids.data[i];
+            if(id == skip){ continue; }
+            float xi = flock[id].x; float yi = flock[id].y; 
+            float dx = x - xi; float dy = y - yi; float dSq = dx*dx + dy*dy;
+            if(dSq < *bestDistSq){ *bestDistSq = dSq; best = id;}
+        }
+    }
+    else{
+        int j = childIndexFor(node , x , y);
+        for(int i = 0 ; i < 4 ; i++){
+            int temp = qtNearest(node->child[j] , flock , x , y , skip , bestDistSq);
+            if(temp != -1){ best = temp; }
+            j = (j + 1) % 4;
+        }
+    }
+    return best;
 }
