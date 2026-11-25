@@ -292,6 +292,14 @@ void findNeighborsQuadtree(const QuadNode *root, const Boid flock[], int i, Dyna
 int updateTree(QuadNode *root, const Boid oldFlock[], const Boid newFlock[],
                int count, DynamicArray *movers)
 {
-    /* TODO: write this function (see the comment above). */
-    (void)root; (void)oldFlock; (void)newFlock; (void)count; (void)movers; return -1;
+    movers->size = 0;
+    for(int i = 0 ; i < count ; i++){
+        QuadNode *leaf = qtFindLeaf(root , oldFlock[i].x , oldFlock[i].y);
+        if(leaf == NULL){ return -1; }
+        if(boxOwnsPoint(leaf->box , newFlock[i].x , newFlock[i].y)){ { continue; } }
+        if(!qtRemove(root , oldFlock[i].x , oldFlock[i].y , i)){ return -1; }
+        append(movers , i);
+    }
+    for(int i = 0 ; i < movers->size ; i++){ if(!qtInsert(root , newFlock , movers->data[i])){ return -1; } }
+    return movers->size;
 }
