@@ -1,0 +1,24 @@
+method=brute n=500 frames=200 seed=42 spawn=random
+average update time: 0.206 ms per frame
+method=quadtree n=500 frames=200 seed=42 spawn=random
+average update time: 0.217 ms per frame
+method=brute n=1000 frames=200 seed=42 spawn=random
+average update time: 0.746 ms per frame
+method=quadtree n=1000 frames=200 seed=42 spawn=random
+average update time: 0.700 ms per frame
+method=brute n=500 frames=200 seed=42 spawn=random
+average update time: 0.196 ms per frame
+method=quadtree n=500 frames=200 seed=42 spawn=random
+average update time: 0.216 ms per frame
+method=brute n=1000 frames=200 seed=42 spawn=random
+average update time: 0.726 ms per frame
+method=quadtree n=1000 frames=200 seed=42 spawn=random
+average update time: 0.701 ms per frame
+method=brute n=500 frames=200 seed=42 spawn=random
+average update time: 0.209 ms per frame
+method=quadtree n=500 frames=200 seed=42 spawn=random
+average update time: 0.222 ms per frame
+method=brute n=1000 frames=200 seed=42 spawn=random
+average update time: 0.732 ms per frame
+method=quadtree n=1000 frames=200 seed=42 spawn=random
+average update time: 0.703 ms per frame

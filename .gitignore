@@ -1,0 +1,8 @@
+build/
+*.exe
+boids
+bench
+run_tests
+tests_asan
+bench_asan
+test_output.txt

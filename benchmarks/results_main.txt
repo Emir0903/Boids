@@ -1,0 +1,104 @@
+method=brute n=100 frames=200 seed=42 spawn=random
+average update time: 0.009 ms per frame
+
+method=quadtree n=100 frames=200 seed=42 spawn=random
+tree at start: height 3, nodes 73
+average update time: 0.022 ms per frame
+  of which tree upkeep (build + free, or update): 0.010 ms
+tree at end: height 6, nodes 109
+
+method=update n=100 frames=200 seed=42 spawn=random
+tree at start: height 3, nodes 73
+average update time: 0.011 ms per frame
+  of which tree upkeep (build + free, or update): 0.002 ms
+boids moved to another leaf: 0.9 per frame (of 100)
+tree at end: height 6, nodes 109
+
+method=brute n=500 frames=200 seed=42 spawn=random
+average update time: 0.212 ms per frame
+
+method=quadtree n=500 frames=200 seed=42 spawn=random
+tree at start: height 5, nodes 369
+average update time: 0.239 ms per frame
+  of which tree upkeep (build + free, or update): 0.050 ms
+tree at end: height 6, nodes 549
+
+method=update n=500 frames=200 seed=42 spawn=random
+tree at start: height 5, nodes 369
+average update time: 0.211 ms per frame
+  of which tree upkeep (build + free, or update): 0.017 ms
+boids moved to another leaf: 8.5 per frame (of 500)
+tree at end: height 6, nodes 549
+
+method=brute n=1000 frames=200 seed=42 spawn=random
+average update time: 0.809 ms per frame
+
+method=quadtree n=1000 frames=200 seed=42 spawn=random
+tree at start: height 6, nodes 709
+average update time: 0.758 ms per frame
+  of which tree upkeep (build + free, or update): 0.123 ms
+tree at end: height 6, nodes 901
+
+method=update n=1000 frames=200 seed=42 spawn=random
+tree at start: height 6, nodes 709
+average update time: 0.614 ms per frame
+  of which tree upkeep (build + free, or update): 0.031 ms
+boids moved to another leaf: 15.3 per frame (of 1000)
+tree at end: height 6, nodes 901
+
+method=brute n=2000 frames=200 seed=42 spawn=random
+average update time: 2.932 ms per frame
+
+method=quadtree n=2000 frames=200 seed=42 spawn=random
+tree at start: height 7, nodes 1465
+average update time: 2.138 ms per frame
+  of which tree upkeep (build + free, or update): 0.215 ms
+tree at end: height 7, nodes 1577
+
+method=update n=2000 frames=200 seed=42 spawn=random
+tree at start: height 7, nodes 1465
+average update time: 1.935 ms per frame
+  of which tree upkeep (build + free, or update): 0.062 ms
+boids moved to another leaf: 30.4 per frame (of 2000)
+tree at end: height 7, nodes 1581
+
+method=brute n=5000 frames=200 seed=42 spawn=random
+average update time: 16.548 ms per frame
+
+method=quadtree n=5000 frames=200 seed=42 spawn=random
+tree at start: height 7, nodes 3717
+average update time: 9.539 ms per frame
+  of which tree upkeep (build + free, or update): 0.548 ms
+tree at end: height 7, nodes 3353
+
+method=update n=5000 frames=200 seed=42 spawn=random
+tree at start: height 7, nodes 3717
+average update time: 9.433 ms per frame
+  of which tree upkeep (build + free, or update): 0.167 ms
+boids moved to another leaf: 83.7 per frame (of 5000)
+tree at end: height 7, nodes 3353
+
+method=brute n=10000 frames=200 seed=42 spawn=random
+average update time: 65.708 ms per frame
+
+method=quadtree n=10000 frames=200 seed=42 spawn=random
+tree at start: height 8, nodes 6925
+average update time: 27.942 ms per frame
+  of which tree upkeep (build + free, or update): 0.869 ms
+tree at end: height 7, nodes 5469
+
+method=update n=10000 frames=200 seed=42 spawn=random
+tree at start: height 8, nodes 6925
+average update time: 27.346 ms per frame
+  of which tree upkeep (build + free, or update): 0.314 ms
+boids moved to another leaf: 164.9 per frame (of 10000)
+tree at end: height 7, nodes 5465
+
+method=quadtree n=10000 frames=200 seed=42 spawn=random
+tree at start: height 8, nodes 6925
+average update time: 27.769 ms per frame
+  of which tree upkeep (build + free, or update): 0.857 ms
+tree at end: height 7, nodes 5469
+5000 nearest searches: quadtree 1.09 ms, brute force 53.70 ms
+method=quadtree n=1000 frames=0 seed=42 spawn=same-point
+tree at start: height 10, nodes 41

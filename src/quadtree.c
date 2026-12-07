@@ -121,7 +121,7 @@ QuadNode *qtCreate(Box box, int depth)
     if(newLeaf == NULL) { return NULL;}
     newLeaf->box = box;
     newLeaf->depth = depth;
-    initArray(&(newLeaf->boids));
+    initArray(&newLeaf->boids);
     if(newLeaf->boids.data == NULL){ free(newLeaf); return NULL; }
     for(int i = 0 ; i < 4 ; i++){ newLeaf->child[i] = NULL; }
 
@@ -309,7 +309,7 @@ int qtRemove(QuadNode *node, float x, float y, int id)
         if(isRemoved){
             int count = 0;
             for(int i = 0 ; i < 4 ; i++){ if(!isLeaf(node->child[i])){ return 1; } count += node->child[i]->boids.size; }
-            if(count <= 4){ merge(node); }
+            if(count <= LEAF_CAPACITY){ merge(node); }
             return 1; 
         } 
     }

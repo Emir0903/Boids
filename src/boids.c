@@ -289,8 +289,7 @@ void findNeighborsQuadtree(const QuadNode *root, const Boid flock[], int i, Dyna
  * Your report explains why one pass (remove and insert each boid at once)
  * is not safe.
  * --------------------------------------------------------------------- */
-int updateTree(QuadNode *root, const Boid oldFlock[], const Boid newFlock[],
-               int count, DynamicArray *movers)
+int updateTree(QuadNode *root, const Boid oldFlock[], const Boid newFlock[], int count, DynamicArray *movers)
 {
     movers->size = 0;
     for(int i = 0 ; i < count ; i++){
